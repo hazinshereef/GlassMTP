@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>GlassMTP</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.glassmtp</string>
+	<key>CFBundleName</key>
+	<string>GlassMTP</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.1</string>
+	<key>CFBundleVersion</key>
+	<string>2</string>
+	<key>GlassMTPRepository</key>
+	<string>hazinshereef/GlassMTP</string>
+	<key>GlassMTPUpdateKey</key>
+	<string>w01BUlUsuJobfaUHnCDo2CZocQZLXJUDZoeuSS2oEPk=</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_glassmtp._tcp</string>
+	</array>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2026 Hazin Shereef. MIT License.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>GlassMTP connects to your linked phone over Wi-Fi or its hotspot.</string>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>GlassMTP files</string>
+			<key>UTTypeIdentifier</key>
+			<string>app.glassmtp.files</string>
+		</dict>
+	</array>
+</dict>
+</plist>

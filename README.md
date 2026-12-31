@@ -1,6 +1,50 @@
-# GlassMTP
+<p align="center"><img src="Images/icon.png" width="128" alt=""></p>
 
-A native macOS app for copying files between a Mac and an Android phone over USB or Wi-Fi. Needs macOS 26 or later on a Mac with Apple silicon.
+<h1 align="center">GlassMTP</h1>
+
+<p align="center">Your Android phone on your Mac: files, photos, messages, notifications, contacts and screen,<br>by USB cable or encrypted Wi-Fi.</p>
+
+<p align="center"><a href="https://github.com/hazinshereef/GlassMTP/releases/latest"><b>Download the latest version</b></a></p>
+
+![Home, with the phone's battery, storage, folders, photos, messages and notifications](Images/home.jpg)
+
+## What it does
+
+- **Files**: copy both ways between Mac and phone, by cable or over Wi-Fi, with folders side by side, drag and drop and search.
+- **Gallery**: every photo and video by day, month or album. "Get New Photos" copies only what isn't on your Mac yet.
+- **Messages**: read, search, send and delete text messages, choose the SIM, and copy login codes with one click.
+- **Notifications**: reply, press their buttons, snooze or dismiss them from the Mac.
+- **Phone screen**: see and control the phone with the Mac's mouse and keyboard.
+- **Contacts**: add, edit and delete.
+- **Several phones** at the same time, with a quick switch between them.
+- **Private**: phone and Mac talk to each other directly and encrypted over Wi-Fi. There is no account and no server in between.
+
+## Pictures
+
+| Gallery | Files |
+| --- | --- |
+| ![Photos by day](Images/gallery.jpg) | ![A Mac folder beside the phone's storage](Images/files.jpg) |
+| **Messages** | **Phone screen** |
+| ![A conversation, with a button to copy a code](Images/messages.jpg) | ![The phone's screen beside its notifications](Images/screen.jpg) |
+
+It comes in light and dark, with a choice of background colours:
+
+![Home in the light theme](Images/home-light.png)
+
+The pictures show demo mode, with made-up photos and messages.
+
+## Installing
+
+You need a Mac with Apple silicon and macOS 26 or later. The phone app needs Android 14 or later.
+
+1. Download `GlassMTP.zip` from the [latest release](https://github.com/hazinshereef/GlassMTP/releases/latest), open it, and move GlassMTP to the Applications folder.
+2. Open it. macOS blocks the first start because the app isn't registered with Apple. Go to System Settings, Privacy & Security, and click "Open Anyway".
+3. Connect the phone with a USB cable, unlock it, tap its USB notification and choose File transfer. Files and photos work now.
+4. For messages, notifications, contacts and Wi-Fi, click "Link over Wi-Fi…" in the menu beside the phone's name. It puts the phone app, GlassMTP Link, on the phone and shows a code to scan.
+
+The phone's screen also needs USB debugging on the phone and Android's platform tools (`adb`) on the Mac.
+
+## Home and Gallery
 
 Home shows the phone's battery and storage, shortcuts to its folders, recent photos, unread messages and the latest notifications. Files dropped on it go to the phone's Download folder. Recent photos, the folders and the Phone Screen button can be hidden in Settings. "Get New Photos" copies what isn't on this Mac yet: it asks once from which day on, and keeps a list of copied photos in `~/Library/Application Support/GlassMTP/copied-photos.txt`.
 

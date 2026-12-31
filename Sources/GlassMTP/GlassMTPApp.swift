@@ -121,7 +121,17 @@ extension AppModel {
         for index in 0..<24 {
             let image = NSImage(size: NSSize(width: 320, height: 240), flipped: false) { rect in
                 NSGradient(starting: NSColor(hue: Double(index) / 24, saturation: 0.6, brightness: 0.95, alpha: 1),
-                           ending: NSColor(hue: Double(index + 5) / 29, saturation: 0.8, brightness: 0.5, alpha: 1))?.draw(in: rect, angle: 60)
+                           ending: NSColor(hue: Double(index + 5) / 29, saturation: 0.35, brightness: 1, alpha: 1))?.draw(in: rect, angle: -90)
+                NSColor(white: 1, alpha: 0.85).setFill()
+                NSBezierPath(ovalIn: NSRect(x: 40 + index * 53 % 220, y: 130 + index * 17 % 50, width: 38, height: 38)).fill()
+                for hill in 0..<3 {
+                    NSColor(hue: Double(index + 6 + hill) / 32, saturation: 0.55, brightness: 0.6 - Double(hill) * 0.17, alpha: 1).setFill()
+                    let path = NSBezierPath(), phase = Double(index * (hill + 2))
+                    path.move(to: .zero)
+                    for x in stride(from: 0.0, through: 320, by: 8) { path.line(to: NSPoint(x: x, y: 105 - Double(hill) * 32 + 24 * sin(x / (48 + Double(hill) * 14) + phase))) }
+                    path.line(to: NSPoint(x: 320, y: 0))
+                    path.fill()
+                }
                 return true
             }
             let png = image.tiffRepresentation.flatMap(NSBitmapImageRep.init(data:))?.representation(using: .png, properties: [:])

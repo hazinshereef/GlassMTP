@@ -31,8 +31,8 @@ enum PhoneApp {
     /// Nil if it worked. The phone app's settings and links stay when it is updated.
     static func install(_ app: URL, on serial: String, with adb: Adb) async -> String? {
         do {
-            // The phone may ask its user first.
-            let answer = try await adb.run(["-s", serial, "install", "-r", app.path], timeout: 180)
+            // The phone may ask its user first. Without a user, the app would also land in Samsung's Secure Folder or a work profile.
+            let answer = try await adb.run(["-s", serial, "install", "-r", "--user", "current", app.path], timeout: 180)
             return answer.contains("Success") ? nil : explain(answer)
         } catch Adb.Problem.failed(let answer) { return explain(answer) } catch Adb.Problem.tooSlow {
             return "Your phone didn't finish installing. Look at its screen for a question, then try again."

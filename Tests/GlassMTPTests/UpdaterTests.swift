@@ -1,9 +1,11 @@
 import CryptoKit
 import Foundation
+import Synchronization
 import Testing
 @testable import GlassMTP
 
-@Suite @MainActor struct UpdaterTests {
+/// Not on the main actor, because signing the sample apps would hold up tests that measure time.
+@Suite struct UpdaterTests {
     private let folder = FileManager.default.temporaryDirectory.appending(path: "GlassMTPTests-\(UUID().uuidString)")
     private let key = Curve25519.Signing.PrivateKey()
 
@@ -44,24 +46,25 @@ import Testing
             ["name": "GlassMTP.zip", "browser_download_url": folder.appending(path: "new/GlassMTP.zip").absoluteString],
             ["name": "GlassMTP.zip.sig", "browser_download_url": signature.absoluteString]]]
         try JSONSerialization.data(withJSONObject: answer).write(to: feed)
-        let store = try #require(UserDefaults(suiteName: folder.lastPathComponent))
+        nonisolated(unsafe) let store = try #require(UserDefaults(suiteName: folder.lastPathComponent))
         defer { store.removePersistentDomain(forName: folder.lastPathComponent) }
 
-        let updater = Updater(version: "1.9", feed: feed, key: key.publicKey.rawRepresentation, bundle: old, store: store)
+        let updater = await Updater(version: "1.9", feed: feed, key: key.publicKey.rawRepresentation, bundle: old, store: store)
         await updater.check()
-        #expect(updater.release?.version == "1.10" && updater.release?.notes == "Better" && store.double(forKey: Updater.last) == 0)
-        var restarted: URL?
-        await updater.install { restarted = $0 }
-        #expect(try restarted == old && version(old) == "1.10")
+        let release = await updater.release
+        #expect(release?.version == "1.10" && release?.notes == "Better" && store.double(forKey: Updater.last) == 0)
+        let restarted = Mutex<URL?>(nil)
+        await updater.install { app in restarted.withLock { $0 = app } }
+        #expect(try restarted.withLock { $0 } == old && version(old) == "1.10")
 
-        let current = Updater(version: "1.10", feed: feed, key: key.publicKey.rawRepresentation, bundle: old, store: store)
+        let current = await Updater(version: "1.10", feed: feed, key: key.publicKey.rawRepresentation, bundle: old, store: store)
         await current.check()
-        #expect(current.state == .upToDate && store.double(forKey: Updater.last) > 0)
-        let offline = Updater(version: "1.10", feed: folder.appending(path: "none"), key: Data([1]), bundle: old, store: store)
+        #expect(await current.state == .upToDate && store.double(forKey: Updater.last) > 0)
+        let offline = await Updater(version: "1.10", feed: folder.appending(path: "none"), key: Data([1]), bundle: old, store: store)
         await offline.check(isAutomatic: true)
-        #expect(offline.state == .idle)
+        #expect(await offline.state == .idle)
         await offline.check()
-        #expect(offline.state == .failed(Updater.Problem.offline.localizedDescription))
+        #expect(await offline.state == .failed(Updater.Problem.offline.localizedDescription))
     }
 
     @Test func refusesWhatItCannotTrust() throws {
@@ -90,7 +93,7 @@ import Testing
         #expect(PhoneApp.parse(package: "    versionCode=9 minSdk=34 targetSdk=36\n    versionName=1.6\n") == .init(code: 9, name: "1.6"))
         #expect(PhoneApp.parse(package: "Unable to find package: app.glassmtp.link") == nil)
         let app = URL(filePath: "/x/My App.apk")
-        let good = try fakeAdb(#"[ "$*" = "-s A install -r /x/My App.apk" ] && echo Success || exit 1"#)
+        let good = try fakeAdb(#"[ "$*" = "-s A install -r --user current /x/My App.apk" ] && echo Success || exit 1"#)
         #expect(await PhoneApp.install(app, on: "A", with: good) == nil)
         for (answer, words) in [("Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: x]", "another source"), ("Failure [INSTALL_FAILED_USER_RESTRICTED: x]", "Install via USB"),
                                 ("Failure [INSTALL_FAILED_NEW: x]", "INSTALL_FAILED_NEW"), ("error: device 'A' not found", "connection")] {
